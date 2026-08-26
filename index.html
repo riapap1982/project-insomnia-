@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Insomnia - TMR Sleep Learning</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #0a0a1a;
+            color: #e0e0ff;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+        h1 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: #7c7cff;
+            text-align: center;
+        }
+        .subtitle {
+            font-size: 0.85rem;
+            color: #8888aa;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .container {
+            width: 100%;
+            max-width: 400px;
+        }
+        .section {
+            background: rgba(255,255,255,0.05);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border: 1px solid rgba(124,124,255,0.1);
+        }
+        .section h2 {
+            font-size: 1rem;
+            margin-bottom: 15px;
+            color: #a0a0ff;
+        }
+        button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 10px;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #7c7cff, #a855f7);
+            color: white;
+        }
+        .btn-primary:hover { transform: scale(1.02); }
+        .btn-primary:active { transform: scale(0.98); }
+        .btn-secondary {
+            background: rgba(255,255,255,0.1);
+            color: #e0e0ff;
+        }
+        .status {
+            text-align: center;
+            padding: 15px;
+            border-radius: 12px;
+            margin-top: 10px;
+            font-size: 0.9rem;
+        }
+        .status.sleeping {
+            background: rgba(124,124,255,0.15);
+            color: #a0a0ff;
+        }
+        .status.awake {
+            background: rgba(255,255,255,0.05);
+            color: #8888aa;
+        }
+        input[type="file"] {
+            display: none;
+        }
+        .file-label {
+            display: block;
+            padding: 15px;
+            background: rgba(255,255,255,0.05);
+            border: 2px dashed rgba(124,124,255,0.3);
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+        .file-label:hover {
+            border-color: #7c7cff;
+            background: rgba(124,124,255,0.1);
+        }
+        .timer-input {
+            width: 100%;
+            padding: 12px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(124,124,255,0.2);
+            border-radius: 10px;
+            color: #e0e0ff;
+            font-size: 1rem;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        .privacy-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(0,255,100,0.1);
+            color: #00ff88;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-top: 20px;
+        }
+        .manifesto {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(124,124,255,0.05);
+            border-radius: 16px;
+            border-left: 3px solid #7c7cff;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #9999bb;
+        }
+        .manifesto strong {
+            color: #b0b0ff;
+        }
+    </style>
+</head>
+<body>
+    <h1>🌙 Project Insomnia</h1>
+    <p class="subtitle">Targeted Memory Reactivation — Your dreams belong to you</p>
+
+    <div class="container">
+        <div class="section">
+            <h2>🎵 Audio Cues</h2>
+            <label class="file-label" onclick="document.getElementById('audioInput').click()">
+                📁 Tap to select audio files<br>
+                <small>(vocabulary, phrases, white noise)</small>
+            </label>
+            <input type="file" id="audioInput" accept="audio/*" multiple onchange="loadAudio()">
+            <div id="audioList" style="font-size:0.8rem; color:#8888aa; margin-top:5px;"></div>
+        </div>
+
+        <div class="section">
+            <h2>⏱️ Sleep Timer</h2>
+            <label style="font-size:0.85rem; color:#8888aa;">Delay before TMR starts (minutes):</label>
+            <input type="number" class="timer-input" id="delayInput" value="90" min="1" max="300">
+            
+            <label style="font-size:0.85rem; color:#8888aa;">Duration (minutes):</label>
+            <input type="number" class="timer-input" id="durationInput" value="30" min="1" max="120">
+        </div>
+
+        <div class="section">
+            <h2>🚀 Session</h2>
+            <button class="btn-primary" id="startBtn" onclick="startSession()">▶ Start Sleep Session</button>
+            <button class="btn-secondary" onclick="stopSession()">⏹ Stop</button>
+            <div class="status awake" id="status">Ready. Load audio and press Start.</div>
+        </div>
+
+        <div class="manifesto">
+            <strong>🛡 Cognitive Sanctuary</strong><br>
+            This app runs entirely on your device. No data leaves your phone. 
+            No ads. No tracking. No cloud. Your sleep is sacred territory — 
+            and we intend to keep it that way.
+        </div>
+    </div>
+
+    <div class="privacy-badge">
+        🔒 100% Offline • Zero Tracking
+    </div>
+
+    <script>
+        let audioFiles = [];
+        let currentAudio = null;
+        let sessionTimeout = null;
+        let stopTimeout = null;
+
+        function loadAudio() {
+            const input = document.getElementById('audioInput');
+            audioFiles = Array.from(input.files);
+            const list = document.getElementById('audioList');
+            if (audioFiles.length > 0) {
+                list.innerHTML = '✓ ' + audioFiles.length + ' file(s) loaded:<br>' + 
+                    audioFiles.map(f => '• ' + f.name).join('<br>');
+            }
+        }
+
+        function playRandomCue() {
+            if (audioFiles.length === 0) return;
+            const file = audioFiles[Math.floor(Math.random() * audioFiles.length)];
+            const url = URL.createObjectURL(file);
+            
+            if (currentAudio) {
+                currentAudio.pause();
+                currentAudio = null;
+            }
+            
+            currentAudio = new Audio(url);
+            currentAudio.volume = 0.3;
+            currentAudio.play();
+            
+            currentAudio.onended = () => {
+                setTimeout(playRandomCue, Math.random() * 20000 + 10000);
+            };
+        }
+
+        function startSession() {
+            if (audioFiles.length === 0) {
+                alert('Please select audio files first!');
+                return;
+            }
+            
+            const delay = parseInt(document.getElementById('delayInput').value) * 60000;
+            const duration = parseInt(document.getElementById('durationInput').value) * 60000;
+            const status = document.getElementById('status');
+            const btn = document.getElementById('startBtn');
+            
+            btn.disabled = true;
+            btn.style.opacity = '0.5';
+            status.className = 'status sleeping';
+            status.innerHTML = '😴 Session active. TMR will begin in ' + 
+                (delay/60000) + ' min...<br><small>Keep screen on or lock phone</small>';
+            
+            sessionTimeout = setTimeout(() => {
+                playRandomCue();
+                status.innerHTML = '🔊 Playing TMR cues...<br><small>Learning while you sleep</small>';
+                
+                stopTimeout = setTimeout(() => {
+                    stopSession();
+                    status.innerHTML = '✅ Session complete. Good morning!';
+                }, duration);
+                
+            }, delay);
+        }
+
+        function stopSession() {
+            if (sessionTimeout) clearTimeout(sessionTimeout);
+            if (stopTimeout) clearTimeout(stopTimeout);
+            if (currentAudio) {
+                currentAudio.pause();
+                currentAudio = null;
+            }
+            
+            const status = document.getElementById('status');
+            const btn = document.getElementById('startBtn');
+            
+            btn.disabled = false;
+            btn.style.opacity = '1';
+            status.className = 'status awake';
+            status.innerHTML = 'Session stopped. Ready for next time.';
+        }
+
+        // Prevent screen sleep (keep awake) - works on some browsers
+        if ('wakeLock' in navigator) {
+            navigator.wakeLock.request('screen').catch(() => {});
+        }
+    </script>
+</body>
+</html>
