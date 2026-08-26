@@ -65,6 +65,15 @@
             background: rgba(255,255,255,0.1);
             color: #e0e0ff;
         }
+        .btn-small {
+            width: auto;
+            padding: 8px 16px;
+            font-size: 0.85rem;
+            margin: 0;
+            background: rgba(124,124,255,0.2);
+            color: #a0a0ff;
+            border: 1px solid rgba(124,124,255,0.3);
+        }
         .status {
             text-align: center;
             padding: 15px;
@@ -133,6 +142,46 @@
         .manifesto strong {
             color: #b0b0ff;
         }
+        .vocab-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 10px;
+            margin-bottom: 8px;
+            border: 1px solid rgba(124,124,255,0.1);
+        }
+        .vocab-text {
+            flex: 1;
+        }
+        .vocab-de {
+            font-size: 1rem;
+            color: #e0e0ff;
+            font-weight: 600;
+        }
+        .vocab-el {
+            font-size: 0.8rem;
+            color: #8888aa;
+        }
+        .vocab-pronounce {
+            font-size: 0.75rem;
+            color: #7c7cff;
+            font-style: italic;
+        }
+        .vocab-buttons {
+            display: flex;
+            gap: 8px;
+        }
+        .selected-cues {
+            margin-top: 15px;
+            padding: 10px;
+            background: rgba(0,255,100,0.05);
+            border-radius: 10px;
+            border: 1px solid rgba(0,255,100,0.2);
+            font-size: 0.85rem;
+            color: #00ff88;
+        }
     </style>
 </head>
 <body>
@@ -140,16 +189,33 @@
     <p class="subtitle">Targeted Memory Reactivation — Your dreams belong to you</p>
 
     <div class="container">
+        <!-- VOCABULARY SECTION -->
         <div class="section">
-            <h2>🎵 Audio Cues</h2>
+            <h2>📚 German Vocabulary</h2>
+            <p style="font-size:0.8rem; color:#8888aa; margin-bottom:12px;">
+                Tap ▶ to hear pronunciation. Tap ➕ to add to sleep cues.
+            </p>
+            <div id="vocabList"></div>
+            <div class="selected-cues" id="selectedCues" style="display:none;">
+                Selected for sleep: <span id="cueCount">0</span> words
+            </div>
+            <button class="btn-secondary" onclick="playAllVocab()" style="margin-top:10px;">
+                🔊 Play All Selected (Preview)
+            </button>
+        </div>
+
+        <!-- CUSTOM AUDIO SECTION -->
+        <div class="section">
+            <h2>🎵 Custom Audio Cues</h2>
             <label class="file-label" onclick="document.getElementById('audioInput').click()">
-                📁 Tap to select audio files<br>
-                <small>(vocabulary, phrases, white noise)</small>
+                📁 Tap to select your own audio files<br>
+                <small>(optional — if you have recorded cues)</small>
             </label>
             <input type="file" id="audioInput" accept="audio/*" multiple onchange="loadAudio()">
             <div id="audioList" style="font-size:0.8rem; color:#8888aa; margin-top:5px;"></div>
         </div>
 
+        <!-- TIMER SECTION -->
         <div class="section">
             <h2>⏱️ Sleep Timer</h2>
             <label style="font-size:0.85rem; color:#8888aa;">Delay before TMR starts (minutes):</label>
@@ -159,11 +225,12 @@
             <input type="number" class="timer-input" id="durationInput" value="30" min="1" max="120">
         </div>
 
+        <!-- SESSION SECTION -->
         <div class="section">
             <h2>🚀 Session</h2>
             <button class="btn-primary" id="startBtn" onclick="startSession()">▶ Start Sleep Session</button>
             <button class="btn-secondary" onclick="stopSession()">⏹ Stop</button>
-            <div class="status awake" id="status">Ready. Load audio and press Start.</div>
+            <div class="status awake" id="status">Ready. Select vocabulary or load audio, then press Start.</div>
         </div>
 
         <div class="manifesto">
@@ -179,11 +246,130 @@
     </div>
 
     <script>
+        // === VOCABULARY DATA ===
+        const vocabulary = [
+            { de: "der Tisch", el: "το τραπέζι", pronounce: "ντερ τις" },
+            { de: "die Katze", el: "η γάτα", pronounce: "ντι κατσε" },
+            { de: "das Haus", el: "το σπίτι", pronounce: "ντας χαους" },
+            { de: "Guten Morgen", el: "καλημέρα", pronounce: "γκούτεν μόργκεν" },
+            { de: "Wie geht's?", el: "τι κάνεις;", pronounce: "βι γκέτς" },
+            { de: "der Hund", el: "ο σκύλος", pronounce: "ντερ χουντ" },
+            { de: "die Sonne", el: "ο ήλιος", pronounce: "ντι ζόνε" },
+            { de: "das Wasser", el: "το νερό", pronounce: "ντας βάσερ" },
+            { de: "Ich liebe dich", el: "σ' αγαπώ", pronounce: "ιχ λίμπε ντιχ" },
+            { de: "Wo ist...?", el: "πού είναι...;", pronounce: "βο ιστ" },
+            { de: "die Schule", el: "το σχολείο", pronounce: "ντι σούλε" },
+            { de: "der Bahnhof", el: "ο σταθμός", pronounce: "ντερ μπανχοφ" }
+        ];
+
+        let selectedVocab = [];
         let audioFiles = [];
         let currentAudio = null;
         let sessionTimeout = null;
         let stopTimeout = null;
+        let speechUtterance = null;
 
+        // === RENDER VOCABULARY ===
+        function renderVocab() {
+            const list = document.getElementById('vocabList');
+            list.innerHTML = vocabulary.map((word, index) => `
+                <div class="vocab-item">
+                    <div class="vocab-text">
+                        <div class="vocab-de">${word.de}</div>
+                        <div class="vocab-el">${word.el}</div>
+                        <div class="vocab-pronounce">${word.pronounce}</div>
+                    </div>
+                    <div class="vocab-buttons">
+                        <button class="btn-small" onclick="speakWord('${word.de}')">▶</button>
+                        <button class="btn-small" onclick="toggleVocab(${index})" id="btn-${index}">➕</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // === TEXT TO SPEECH ===
+        function speakWord(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                speechUtterance = new SpeechSynthesisUtterance(text);
+                speechUtterance.lang = 'de-DE';
+                speechUtterance.rate = 0.8;
+                speechUtterance.pitch = 1;
+                window.speechSynthesis.speak(speechUtterance);
+            } else {
+                alert('Your browser does not support Text-to-Speech');
+            }
+        }
+
+        function speakWordTwice(text) {
+            return new Promise(resolve => {
+                if (!('speechSynthesis' in window)) {
+                    resolve();
+                    return;
+                }
+                window.speechSynthesis.cancel();
+                const u1 = new SpeechSynthesisUtterance(text);
+                u1.lang = 'de-DE';
+                u1.rate = 0.7;
+                u1.pitch = 1;
+                u1.onend = () => {
+                    setTimeout(() => {
+                        const u2 = new SpeechSynthesisUtterance(text);
+                        u2.lang = 'de-DE';
+                        u2.rate = 0.7;
+                        u2.pitch = 1;
+                        u2.onend = resolve;
+                        window.speechSynthesis.speak(u2);
+                    }, 2000);
+                };
+                window.speechSynthesis.speak(u1);
+            });
+        }
+
+        // === TOGGLE SELECTION ===
+        function toggleVocab(index) {
+            const idx = selectedVocab.indexOf(index);
+            const btn = document.getElementById(`btn-${index}`);
+            if (idx === -1) {
+                selectedVocab.push(index);
+                btn.innerHTML = '✓';
+                btn.style.background = 'rgba(0,255,100,0.2)';
+                btn.style.color = '#00ff88';
+                btn.style.borderColor = '#00ff88';
+            } else {
+                selectedVocab.splice(idx, 1);
+                btn.innerHTML = '➕';
+                btn.style.background = 'rgba(124,124,255,0.2)';
+                btn.style.color = '#a0a0ff';
+                btn.style.borderColor = 'rgba(124,124,255,0.3)';
+            }
+            updateCueDisplay();
+        }
+
+        function updateCueDisplay() {
+            const display = document.getElementById('selectedCues');
+            const count = document.getElementById('cueCount');
+            if (selectedVocab.length > 0) {
+                display.style.display = 'block';
+                count.textContent = selectedVocab.length;
+            } else {
+                display.style.display = 'none';
+            }
+        }
+
+        // === PLAY ALL SELECTED ===
+        async function playAllVocab() {
+            if (selectedVocab.length === 0) {
+                alert('Please select at least one word first! Tap the ➕ button.');
+                return;
+            }
+            for (const idx of selectedVocab) {
+                await speakWordTwice(vocabulary[idx].de);
+                await new Promise(r => setTimeout(r, 3000));
+            }
+        }
+
+        // === CUSTOM AUDIO ===
         function loadAudio() {
             const input = document.getElementById('audioInput');
             audioFiles = Array.from(input.files);
@@ -194,28 +380,29 @@
             }
         }
 
-        function playRandomCue() {
-            if (audioFiles.length === 0) return;
-            const file = audioFiles[Math.floor(Math.random() * audioFiles.length)];
-            const url = URL.createObjectURL(file);
-            
-            if (currentAudio) {
-                currentAudio.pause();
-                currentAudio = null;
+        // === SLEEP SESSION ===
+        async function playRandomCue() {
+            // Priority: custom audio > TTS vocabulary
+            if (audioFiles.length > 0) {
+                const file = audioFiles[Math.floor(Math.random() * audioFiles.length)];
+                const url = URL.createObjectURL(file);
+                if (currentAudio) { currentAudio.pause(); currentAudio = null; }
+                currentAudio = new Audio(url);
+                currentAudio.volume = 0.3;
+                currentAudio.play();
+                currentAudio.onended = () => {
+                    setTimeout(playRandomCue, Math.random() * 20000 + 10000);
+                };
+            } else if (selectedVocab.length > 0) {
+                const idx = selectedVocab[Math.floor(Math.random() * selectedVocab.length)];
+                await speakWordTwice(vocabulary[idx].de);
+                setTimeout(playRandomCue, Math.random() * 15000 + 10000);
             }
-            
-            currentAudio = new Audio(url);
-            currentAudio.volume = 0.3;
-            currentAudio.play();
-            
-            currentAudio.onended = () => {
-                setTimeout(playRandomCue, Math.random() * 20000 + 10000);
-            };
         }
 
         function startSession() {
-            if (audioFiles.length === 0) {
-                alert('Please select audio files first!');
+            if (selectedVocab.length === 0 && audioFiles.length === 0) {
+                alert('Please select vocabulary words or load audio files first!');
                 return;
             }
             
@@ -245,10 +432,8 @@
         function stopSession() {
             if (sessionTimeout) clearTimeout(sessionTimeout);
             if (stopTimeout) clearTimeout(stopTimeout);
-            if (currentAudio) {
-                currentAudio.pause();
-                currentAudio = null;
-            }
+            if (currentAudio) { currentAudio.pause(); currentAudio = null; }
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
             
             const status = document.getElementById('status');
             const btn = document.getElementById('startBtn');
@@ -259,7 +444,9 @@
             status.innerHTML = 'Session stopped. Ready for next time.';
         }
 
-        // Prevent screen sleep (keep awake) - works on some browsers
+        // === INIT ===
+        renderVocab();
+        
         if ('wakeLock' in navigator) {
             navigator.wakeLock.request('screen').catch(() => {});
         }
