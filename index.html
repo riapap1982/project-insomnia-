@@ -160,9 +160,10 @@
             color: #e0e0ff;
             font-weight: 600;
         }
-        .vocab-el {
-            font-size: 0.8rem;
+        .vocab-trans {
+            font-size: 0.75rem;
             color: #8888aa;
+            margin-top: 2px;
         }
         .vocab-pronounce {
             font-size: 0.75rem;
@@ -246,20 +247,20 @@
     </div>
 
     <script>
-        // === VOCABULARY DATA ===
+        // === VOCABULARY DATA (DE + EN + EL) ===
         const vocabulary = [
-            { de: "der Tisch", el: "το τραπέζι", pronounce: "ντερ τις" },
-            { de: "die Katze", el: "η γάτα", pronounce: "ντι κατσε" },
-            { de: "das Haus", el: "το σπίτι", pronounce: "ντας χαους" },
-            { de: "Guten Morgen", el: "καλημέρα", pronounce: "γκούτεν μόργκεν" },
-            { de: "Wie geht's?", el: "τι κάνεις;", pronounce: "βι γκέτς" },
-            { de: "der Hund", el: "ο σκύλος", pronounce: "ντερ χουντ" },
-            { de: "die Sonne", el: "ο ήλιος", pronounce: "ντι ζόνε" },
-            { de: "das Wasser", el: "το νερό", pronounce: "ντας βάσερ" },
-            { de: "Ich liebe dich", el: "σ' αγαπώ", pronounce: "ιχ λίμπε ντιχ" },
-            { de: "Wo ist...?", el: "πού είναι...;", pronounce: "βο ιστ" },
-            { de: "die Schule", el: "το σχολείο", pronounce: "ντι σούλε" },
-            { de: "der Bahnhof", el: "ο σταθμός", pronounce: "ντερ μπανχοφ" }
+            { de: "der Tisch", en: "the table", el: "το τραπέζι", pronounce: "deɐ tɪʃ" },
+            { de: "die Katze", en: "the cat", el: "η γάτα", pronounce: "diː ˈkatsə" },
+            { de: "das Haus", en: "the house", el: "το σπίτι", pronounce: "das haʊ̯s" },
+            { de: "Guten Morgen", en: "good morning", el: "καλημέρα", pronounce: "ˈɡuːtn̩ ˈmɔʁɡn̩" },
+            { de: "Wie geht's?", en: "how are you?", el: "τι κάνεις;", pronounce: "viː ɡeːts" },
+            { de: "der Hund", en: "the dog", el: "ο σκύλος", pronounce: "deːɐ hʊnt" },
+            { de: "die Sonne", en: "the sun", el: "ο ήλιος", pronounce: "diː ˈzɔnə" },
+            { de: "das Wasser", en: "the water", el: "το νερό", pronounce: "das ˈvasɐ" },
+            { de: "Ich liebe dich", en: "I love you", el: "σ' αγαπώ", pronounce: "ɪç ˈliːbə dɪç" },
+            { de: "Wo ist...?", en: "where is...?", el: "πού είναι...;", pronounce: "voː ɪst" },
+            { de: "die Schule", en: "the school", el: "το σχολείο", pronounce: "diː ˈʃuːlə" },
+            { de: "der Bahnhof", en: "the train station", el: "ο σταθμός", pronounce: "deːɐ ˈbaːnhoːf" }
         ];
 
         let selectedVocab = [];
@@ -267,7 +268,6 @@
         let currentAudio = null;
         let sessionTimeout = null;
         let stopTimeout = null;
-        let speechUtterance = null;
 
         // === RENDER VOCABULARY ===
         function renderVocab() {
@@ -276,8 +276,8 @@
                 <div class="vocab-item">
                     <div class="vocab-text">
                         <div class="vocab-de">${word.de}</div>
-                        <div class="vocab-el">${word.el}</div>
-                        <div class="vocab-pronounce">${word.pronounce}</div>
+                        <div class="vocab-trans">${word.en} • ${word.el}</div>
+                        <div class="vocab-pronounce">/${word.pronounce}/</div>
                     </div>
                     <div class="vocab-buttons">
                         <button class="btn-small" onclick="speakWord('${word.de}')">▶</button>
@@ -291,11 +291,11 @@
         function speakWord(text) {
             if ('speechSynthesis' in window) {
                 window.speechSynthesis.cancel();
-                speechUtterance = new SpeechSynthesisUtterance(text);
-                speechUtterance.lang = 'de-DE';
-                speechUtterance.rate = 0.8;
-                speechUtterance.pitch = 1;
-                window.speechSynthesis.speak(speechUtterance);
+                const u = new SpeechSynthesisUtterance(text);
+                u.lang = 'de-DE';
+                u.rate = 0.8;
+                u.pitch = 1;
+                window.speechSynthesis.speak(u);
             } else {
                 alert('Your browser does not support Text-to-Speech');
             }
@@ -382,7 +382,6 @@
 
         // === SLEEP SESSION ===
         async function playRandomCue() {
-            // Priority: custom audio > TTS vocabulary
             if (audioFiles.length > 0) {
                 const file = audioFiles[Math.floor(Math.random() * audioFiles.length)];
                 const url = URL.createObjectURL(file);
