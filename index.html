@@ -3,187 +3,114 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Project Insomnia - TMR Sleep Learning</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            background: #0a0a1a;
-            color: #e0e0ff;
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 20px;
-        }
-        h1 {
-            font-size: 1.5rem;
-            margin-bottom: 10px;
-            color: #7c7cff;
-            text-align: center;
-        }
-        .subtitle {
-            font-size: 0.85rem;
-            color: #8888aa;
-            margin-bottom: 30px;
-            text-align: center;
-        }
-        .container {
-            width: 100%;
-            max-width: 400px;
-        }
-        .section {
-            background: rgba(255,255,255,0.05);
-            border-radius: 16px;
-            padding: 20px;
-            margin-bottom: 15px;
-            border: 1px solid rgba(124,124,255,0.1);
-        }
-        .section h2 {
-            font-size: 1rem;
-            margin-bottom: 15px;
-            color: #a0a0ff;
-        }
-        button {
-            width: 100%;
-            padding: 15px;
-            border: none;
-            border-radius: 12px;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s;
-            margin-bottom: 10px;
-        }
-        .btn-primary {
-            background: linear-gradient(135deg, #7c7cff, #a855f7);
-            color: white;
-        }
-        .btn-primary:hover { transform: scale(1.02); }
-        .btn-primary:active { transform: scale(0.98); }
-        .btn-secondary {
-            background: rgba(255,255,255,0.1);
-            color: #e0e0ff;
-        }
-        .btn-small {
-            width: auto;
-            padding: 8px 16px;
-            font-size: 0.85rem;
-            margin: 0;
-            background: rgba(124,124,255,0.2);
-            color: #a0a0ff;
-            border: 1px solid rgba(124,124,255,0.3);
-        }
-        .status {
-            text-align: center;
-            padding: 15px;
-            border-radius: 12px;
-            margin-top: 10px;
-            font-size: 0.9rem;
-        }
-        .status.sleeping {
-            background: rgba(124,124,255,0.15);
-            color: #a0a0ff;
-        }
-        .status.awake {
-            background: rgba(255,255,255,0.05);
-            color: #8888aa;
-        }
-        input[type="file"] {
-            display: none;
-        }
-        .file-label {
-            display: block;
-            padding: 15px;
-            background: rgba(255,255,255,0.05);
-            border: 2px dashed rgba(124,124,255,0.3);
-            border-radius: 12px;
-            text-align: center;
-            cursor: pointer;
-            margin-bottom: 10px;
-            font-size: 0.9rem;
-        }
-        .file-label:hover {
-            border-color: #7c7cff;
-            background: rgba(124,124,255,0.1);
-        }
-        .timer-input {
-            width: 100%;
-            padding: 12px;
-            background: rgba(255,255,255,0.05);
-            border: 1px solid rgba(124,124,255,0.2);
-            border-radius: 10px;
-            color: #e0e0ff;
-            font-size: 1rem;
-            text-align: center;
-            margin-bottom: 10px;
-        }
-        .privacy-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: rgba(0,255,100,0.1);
-            color: #00ff88;
-            padding: 8px 16px;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            margin-top: 20px;
-        }
-        .manifesto {
-            margin-top: 30px;
-            padding: 20px;
-            background: rgba(124,124,255,0.05);
-            border-radius: 16px;
-            border-left: 3px solid #7c7cff;
-            font-size: 0.85rem;
-            line-height: 1.6;
-            color: #9999bb;
-        }
-        .manifesto strong {
-            color: #b0b0ff;
-        }
-        .vocab-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 12px;
-            background: rgba(255,255,255,0.03);
-            border-radius: 10px;
-            margin-bottom: 8px;
-            border: 1px solid rgba(124,124,255,0.1);
-        }
-        .vocab-text {
-            flex: 1;
-        }
-        .vocab-de {
-            font-size: 1rem;
-            color: #e0e0ff;
-            font-weight: 600;
-        }
-        .vocab-trans {
-            font-size: 0.75rem;
-            color: #8888aa;
-            margin-top: 2px;
-        }
-        .vocab-pronounce {
-            font-size: 0.75rem;
-            color: #7c7cff;
-            font-style: italic;
-        }
-        .vocab-buttons {
-            display: flex;
-            gap: 8px;
-        }
-        .selected-cues {
-            margin-top: 15px;
-            padding: 10px;
-            background: rgba(0,255,100,0.05);
-            border-radius: 10px;
-            border: 1px solid rgba(0,255,100,0.2);
-            font-size: 0.85rem;
-            color: #00ff88;
-        }
-    </style>
+    <title>Project Insomnia — TMR Sleep Learning</title>
+    <meta name="description" content="Targeted Memory Reactivation app for sleep learning. Privacy-first, no tracking.">
+    <meta name="theme-color" content="#0a0a1a">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="icon-192.png">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+        background: #0a0a1a;
+        color: #e0e0ff;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 20px;
+    }
+    h1 { font-size: 1.5rem; margin-bottom: 6px; color: #7c7cff; text-align: center; }
+    .subtitle { font-size: 0.85rem; color: #8888aa; margin-bottom: 20px; text-align: center; }
+    .container { width: 100%; max-width: 420px; }
+    .section {
+        background: rgba(255,255,255,0.05);
+        border-radius: 16px;
+        padding: 18px;
+        margin-bottom: 14px;
+        border: 1px solid rgba(124,124,255,0.1);
+    }
+    .section h2 { font-size: 1rem; margin-bottom: 12px; color: #a0a0ff; }
+    button {
+        width: 100%; padding: 15px; border: none; border-radius: 12px;
+        font-size: 1rem; font-weight: 600; cursor: pointer; transition: all 0.3s; margin-bottom: 10px;
+    }
+    .btn-primary { background: linear-gradient(135deg, #7c7cff, #a855f7); color: white; }
+    .btn-primary:disabled { opacity: 0.5; }
+    .btn-secondary { background: rgba(255,255,255,0.1); color: #e0e0ff; }
+    .btn-small {
+        width: auto; padding: 8px 14px; font-size: 0.85rem; margin: 0;
+        background: rgba(124,124,255,0.2); color: #a0a0ff; border: 1px solid rgba(124,124,255,0.3);
+    }
+    .cat-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .cat-tab {
+        width: auto; padding: 8px 12px; font-size: 0.8rem; margin: 0;
+        background: rgba(255,255,255,0.06); color: #8888aa;
+        border: 1px solid rgba(124,124,255,0.15); border-radius: 20px;
+    }
+    .cat-tab.active { background: rgba(124,124,255,0.25); color: #c0c0ff; border-color: #7c7cff; }
+    .cat-tab.locked { opacity: 0.55; }
+    .vocab-item {
+        display: flex; justify-content: space-between; align-items: center;
+        padding: 12px; background: rgba(255,255,255,0.03); border-radius: 10px;
+        margin-bottom: 8px; border: 1px solid rgba(124,124,255,0.1);
+    }
+    .vocab-de { font-size: 1rem; color: #e0e0ff; font-weight: 600; }
+    .vocab-de .article { color: #7c7cff; font-weight: 400; }
+    .vocab-trans { font-size: 0.75rem; color: #8888aa; margin-top: 2px; }
+    .vocab-buttons { display: flex; gap: 8px; }
+    .selected-bar {
+        margin-top: 12px; padding: 12px; background: rgba(0,255,100,0.06);
+        border-radius: 10px; border: 1px solid rgba(0,255,100,0.2);
+        font-size: 0.85rem; color: #00ff88;
+    }
+    .status { text-align: center; padding: 15px; border-radius: 12px; margin-top: 10px; font-size: 0.9rem; }
+    .status.sleeping { background: rgba(124,124,255,0.15); color: #a0a0ff; }
+    .status.awake { background: rgba(255,255,255,0.05); color: #8888aa; }
+    input[type="file"] { display: none; }
+    .file-label {
+        display: block; padding: 15px; background: rgba(255,255,255,0.05);
+        border: 2px dashed rgba(124,124,255,0.3); border-radius: 12px;
+        text-align: center; cursor: pointer; margin-bottom: 10px; font-size: 0.9rem;
+    }
+    .timer-input {
+        width: 100%; padding: 12px; background: rgba(255,255,255,0.05);
+        border: 1px solid rgba(124,124,255,0.2); border-radius: 10px;
+        color: #e0e0ff; font-size: 1rem; text-align: center; margin-bottom: 10px;
+    }
+    .slider-row { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .slider-row label { font-size: 0.85rem; color: #8888aa; white-space: nowrap; }
+    input[type="range"] { flex: 1; accent-color: #7c7cff; }
+    .toggle-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 0.85rem; color: #8888aa; }
+    .privacy-badge {
+        display: inline-flex; align-items: center; gap: 6px;
+        background: rgba(0,255,100,0.1); color: #00ff88;
+        padding: 8px 16px; border-radius: 20px; font-size: 0.8rem; margin-top: 8px;
+    }
+    .manifesto {
+        margin-top: 20px; padding: 18px; background: rgba(124,124,255,0.05);
+        border-radius: 16px; border-left: 3px solid #7c7cff;
+        font-size: 0.85rem; line-height: 1.6; color: #9999bb;
+    }
+    .manifesto strong { color: #b0b0ff; }
+    .premium-note {
+        text-align: center; padding: 20px; font-size: 0.85rem; color: #8888aa; line-height: 1.6;
+    }
+    .premium-note .big { font-size: 2rem; margin-bottom: 8px; }
+    .stats-item {
+        display: flex; justify-content: space-between; padding: 10px 12px;
+        background: rgba(255,255,255,0.03); border-radius: 10px;
+        margin-bottom: 6px; font-size: 0.85rem;
+    }
+    #morningCheck { display: none; }
+    .wakelock-warn {
+        display: none; background: rgba(255,180,0,0.1); border: 1px solid rgba(255,180,0,0.3);
+        color: #ffcc66; border-radius: 10px; padding: 10px; font-size: 0.8rem; margin-top: 10px;
+    }
+</style>
 </head>
 <body>
     <h1>🌙 Project Insomnia</h1>
@@ -193,16 +120,14 @@
         <!-- VOCABULARY SECTION -->
         <div class="section">
             <h2>📚 German Vocabulary</h2>
-            <p style="font-size:0.8rem; color:#8888aa; margin-bottom:12px;">
-                Tap ▶ to hear pronunciation. Tap ➕ to add to sleep cues.
-            </p>
+            <div class="cat-tabs" id="catTabs"></div>
             <div id="vocabList"></div>
-            <div class="selected-cues" id="selectedCues" style="display:none;">
-                Selected for sleep: <span id="cueCount">0</span> words
+            <div id="lockedPanel"></div>
+            <div class="selected-bar" id="selectedBar" style="display:none;">
+                🌙 Selected for sleep: <span id="cueCount">0</span> words
+                <button class="btn-small" style="float:right;" onclick="clearSelection()">Clear</button>
             </div>
-            <button class="btn-secondary" onclick="playAllVocab()" style="margin-top:10px;">
-                🔊 Play All Selected (Preview)
-            </button>
+            <button class="btn-secondary" onclick="playAllSelected()" style="margin-top:10px;">🔊 Play All Selected (Preview)</button>
         </div>
 
         <!-- CUSTOM AUDIO SECTION -->
@@ -216,14 +141,22 @@
             <div id="audioList" style="font-size:0.8rem; color:#8888aa; margin-top:5px;"></div>
         </div>
 
-        <!-- TIMER SECTION -->
+        <!-- TIMER & VOLUME SECTION -->
         <div class="section">
-            <h2>⏱️ Sleep Timer</h2>
+            <h2>⏱️ Sleep Settings</h2>
+            <div class="slider-row">
+                <label>🔊 Volume</label>
+                <input type="range" id="volumeSlider" min="0" max="100" value="30" oninput="updateVolume()">
+                <span id="volumeLabel" style="font-size:0.8rem; color:#8888aa; width:32px; text-align:right;">30%</span>
+            </div>
             <label style="font-size:0.85rem; color:#8888aa;">Delay before TMR starts (minutes):</label>
             <input type="number" class="timer-input" id="delayInput" value="90" min="1" max="300">
-            
             <label style="font-size:0.85rem; color:#8888aa;">Duration (minutes):</label>
             <input type="number" class="timer-input" id="durationInput" value="30" min="1" max="120">
+            <div class="toggle-row">
+                <input type="checkbox" id="keepScreenOn" checked>
+                <label for="keepScreenOn" style="cursor:pointer;">Keep screen on during session (recommended — TTS stops when screen locks)</label>
+            </div>
         </div>
 
         <!-- SESSION SECTION -->
@@ -232,223 +165,401 @@
             <button class="btn-primary" id="startBtn" onclick="startSession()">▶ Start Sleep Session</button>
             <button class="btn-secondary" onclick="stopSession()">⏹ Stop</button>
             <div class="status awake" id="status">Ready. Select vocabulary or load audio, then press Start.</div>
+            <div class="wakelock-warn" id="wakeWarn">⚠️ Wake lock unavailable on this device — plug in your charger and keep the screen on manually if possible.</div>
+            <div id="morningCheck">
+                <p style="font-size:0.85rem; color:#00ff88; margin:10px 0 8px;">☀️ Morning check — how many selected words do you remember?</p>
+                <input type="number" class="timer-input" id="rememberedInput" min="0" placeholder="e.g. 5">
+                <button class="btn-secondary" onclick="saveMorning()">💾 Save</button>
+            </div>
+        </div>
+
+        <!-- STATS SECTION -->
+        <div class="section" id="statsSection" style="display:none;">
+            <h2>📊 Morning Recall Stats</h2>
+            <div id="statsList"></div>
         </div>
 
         <div class="manifesto">
             <strong>🛡 Cognitive Sanctuary</strong><br>
-            This app runs entirely on your device. No data leaves your phone. 
-            No ads. No tracking. No cloud. Your sleep is sacred territory — 
+            This app runs entirely on your device. No data leaves your phone.
+            No ads. No tracking. No cloud. Your sleep is sacred territory —
             and we intend to keep it that way.
         </div>
     </div>
 
-    <div class="privacy-badge">
-        🔒 100% Offline • Zero Tracking
-    </div>
+    <div class="privacy-badge">🔒 100% Offline • Zero Tracking</div>
 
-    <script>
-        // === VOCABULARY DATA (DE + EN + EL) ===
-        const vocabulary = [
-            { de: "der Tisch", en: "the table", el: "το τραπέζι", pronounce: "deɐ tɪʃ" },
-            { de: "die Katze", en: "the cat", el: "η γάτα", pronounce: "diː ˈkatsə" },
-            { de: "das Haus", en: "the house", el: "το σπίτι", pronounce: "das haʊ̯s" },
-            { de: "Guten Morgen", en: "good morning", el: "καλημέρα", pronounce: "ˈɡuːtn̩ ˈmɔʁɡn̩" },
-            { de: "Wie geht's?", en: "how are you?", el: "τι κάνεις;", pronounce: "viː ɡeːts" },
-            { de: "der Hund", en: "the dog", el: "ο σκύλος", pronounce: "deːɐ hʊnt" },
-            { de: "die Sonne", en: "the sun", el: "ο ήλιος", pronounce: "diː ˈzɔnə" },
-            { de: "das Wasser", en: "the water", el: "το νερό", pronounce: "das ˈvasɐ" },
-            { de: "Ich liebe dich", en: "I love you", el: "σ' αγαπώ", pronounce: "ɪç ˈliːbə dɪç" },
-            { de: "Wo ist...?", en: "where is...?", el: "πού είναι...;", pronounce: "voː ɪst" },
-            { de: "die Schule", en: "the school", el: "το σχολείο", pronounce: "diː ˈʃuːlə" },
-            { de: "der Bahnhof", en: "the train station", el: "ο σταθμός", pronounce: "deːɐ ˈbaːnhoːf" }
-        ];
+<script>
+const CATEGORIES = {
+  fruits: { icon: "🍎", de: "Früchte", en: "Fruits", locked: false, words: [
+    { de: "der Apfel", en: "apple", el: "μήλο" },
+    { de: "die Banane", en: "banana", el: "μπανάνα" },
+    { de: "die Orange", en: "orange", el: "πορτοκάλι" },
+    { de: "die Birne", en: "pear", el: "αχλάδι" },
+    { de: "der Pfirsich", en: "peach", el: "ροδάκινο" },
+    { de: "die Erdbeere", en: "strawberry", el: "φράουλα" },
+    { de: "die Kirsche", en: "cherry", el: "κεράσι" },
+    { de: "die Traube", en: "grape", el: "σταφύλι" },
+    { de: "die Ananas", en: "pineapple", el: "ανανάς" },
+    { de: "die Zitrone", en: "lemon", el: "λεμόνι" },
+    { de: "die Limette", en: "lime", el: "λάιμ" },
+    { de: "die Wassermelone", en: "watermelon", el: "καρπούζι" },
+    { de: "die Honigmelone", en: "melon", el: "πεπόνι" },
+    { de: "die Mango", en: "mango", el: "μάνγκο" },
+    { de: "die Kiwi", en: "kiwi", el: "ακτινίδιο" },
+    { de: "die Pflaume", en: "plum", el: "δαμάσκηνο" },
+    { de: "die Himbeere", en: "raspberry", el: "βατόμουρο" },
+    { de: "die Brombeere", en: "blackberry", el: "μαύρο μούρο" },
+    { de: "die Aprikose", en: "apricot", el: "βερίκοκο" },
+    { de: "die Feige", en: "fig", el: "σύκο" }
+  ] },
+  vegetables: { icon: "🥕", de: "Gemüse", en: "Vegetables", locked: false, words: [
+    { de: "die Kartoffel", en: "potato", el: "πατάτα" },
+    { de: "die Tomate", en: "tomato", el: "ντομάτα" },
+    { de: "die Gurke", en: "cucumber", el: "αγγούρι" },
+    { de: "die Zwiebel", en: "onion", el: "κρεμμύδι" },
+    { de: "die Karotte", en: "carrot", el: "καρότο" },
+    { de: "der Knoblauch", en: "garlic", el: "σκόρδο" },
+    { de: "der Kopfsalat", en: "lettuce", el: "μαρούλι" },
+    { de: "der Spinat", en: "spinach", el: "σπανάκι" },
+    { de: "die Paprika", en: "bell pepper", el: "πιπεριά" },
+    { de: "der Brokkoli", en: "broccoli", el: "μπρόκολο" },
+    { de: "der Blumenkohl", en: "cauliflower", el: "κουνουπίδι" },
+    { de: "die Zucchini", en: "zucchini", el: "κολοκυθάκι" },
+    { de: "der Kürbis", en: "pumpkin", el: "κολοκύθα" },
+    { de: "der Pilz", en: "mushroom", el: "μανιτάρι" },
+    { de: "die Bohne", en: "bean", el: "φασόλι" },
+    { de: "die Erbse", en: "pea", el: "μπιζέλι" },
+    { de: "der Mais", en: "corn", el: "καλαμπόκι" },
+    { de: "die Rote Bete", en: "beetroot", el: "παντζάρι" },
+    { de: "der Rettich", en: "radish", el: "ραπανάκι" },
+    { de: "der Weißkohl", en: "cabbage", el: "λάχανο" },
+    { de: "der Porree", en: "leek", el: "πράσο" },
+    { de: "die Aubergine", en: "eggplant", el: "μελιτζάνα" },
+    { de: "der Spargel", en: "asparagus", el: "σπαράγγι" },
+    { de: "der Sellerie", en: "celery", el: "σέλερι" },
+    { de: "der Fenchel", en: "fennel", el: "μάραθο" }
+  ] },
+  furniture: { icon: "🪑", de: "Möbel", en: "Furniture", locked: false, words: [
+    { de: "der Tisch", en: "table", el: "τραπέζι" },
+    { de: "der Stuhl", en: "chair", el: "καρέκλα" },
+    { de: "das Bett", en: "bed", el: "κρεβάτι" },
+    { de: "der Schrank", en: "cabinet", el: "ντουλάπα" },
+    { de: "die Kommode", en: "chest of drawers", el: "συρταριέρα" },
+    { de: "das Sofa", en: "sofa", el: "καναπές" },
+    { de: "das Regal", en: "shelf", el: "ράφι" },
+    { de: "der Schreibtisch", en: "desk", el: "γραφείο" },
+    { de: "die Lampe", en: "lamp", el: "λάμπα" },
+    { de: "der Sessel", en: "armchair", el: "πολυθρόνα" },
+    { de: "der Spiegel", en: "mirror", el: "καθρέφτης" },
+    { de: "die Tür", en: "door", el: "πόρτα" },
+    { de: "der Teppich", en: "carpet", el: "χαλί" },
+    { de: "das Bücherregal", en: "bookshelf", el: "βιβλιοθήκη" },
+    { de: "die Stehlampe", en: "floor lamp", el: "φωτιστικό δαπέδου" },
+    { de: "der Nachttisch", en: "nightstand", el: "κομοδίνο" },
+    { de: "der Kleiderschrank", en: "wardrobe", el: "ντουλάπα ρούχων" },
+    { de: "der Hocker", en: "stool", el: "σκαμπό" },
+    { de: "das Kissen", en: "pillow", el: "μαξιλάρι" },
+    { de: "die Wanduhr", en: "wall clock", el: "ρολόι τοίχου" }
+  ] },
+  numbers: { icon: "🔢", de: "Zahlen", en: "Numbers", locked: true, words: [
+    
+  ] },
+  colors: { icon: "🎨", de: "Farben", en: "Colors", locked: true, words: [
+    
+  ] },
+  food: { icon: "🍽️", de: "Essen & Trinken", en: "Food & Drink", locked: true, words: [
+    
+  ] },
+  body: { icon: "🧍", de: "Körper", en: "Body", locked: true, words: [
+    
+  ] },
+  travel: { icon: "✈️", de: "Reisen", en: "Travel", locked: true, words: [
+    
+  ] },
+  verbs: { icon: "🏃", de: "Verben", en: "Verbs", locked: true, words: [
+    
+  ] }
+};
 
-        let selectedVocab = [];
-        let audioFiles = [];
-        let currentAudio = null;
-        let sessionTimeout = null;
-        let stopTimeout = null;
+let activeCat = 'fruits';
+let selected = new Set();          // keys: "catIndex"
+let audioFiles = [];
+let currentAudio = null;
+let sessionTimeout = null;
+let stopTimeout = null;
+let sessionActive = false;
+let wakeLock = null;
+let sessionWordCount = 0;
 
-        // === RENDER VOCABULARY ===
-        function renderVocab() {
-            const list = document.getElementById('vocabList');
-            list.innerHTML = vocabulary.map((word, index) => `
-                <div class="vocab-item">
-                    <div class="vocab-text">
-                        <div class="vocab-de">${word.de}</div>
-                        <div class="vocab-trans">${word.en} • ${word.el}</div>
-                        <div class="vocab-pronounce">/${word.pronounce}/</div>
-                    </div>
-                    <div class="vocab-buttons">
-                        <button class="btn-small" onclick="speakWord('${word.de}')">▶</button>
-                        <button class="btn-small" onclick="toggleVocab(${index})" id="btn-${index}">➕</button>
-                    </div>
-                </div>
-            `).join('');
-        }
+function key(cat, i) { return cat + ':' + i; }
 
-        // === TEXT TO SPEECH ===
-        function speakWord(text) {
-            if ('speechSynthesis' in window) {
-                window.speechSynthesis.cancel();
-                const u = new SpeechSynthesisUtterance(text);
-                u.lang = 'de-DE';
-                u.rate = 0.8;
-                u.pitch = 1;
-                window.speechSynthesis.speak(u);
-            } else {
-                alert('Your browser does not support Text-to-Speech');
+// === RENDER CATEGORY TABS ===
+function renderTabs() {
+    const tabs = document.getElementById('catTabs');
+    tabs.innerHTML = Object.keys(CATEGORIES).map(k => {
+        const c = CATEGORIES[k];
+        const n = c.locked ? '🔒' : c.words.length;
+        return `<button class="cat-tab ${k===activeCat?'active':''} ${c.locked?'locked':''}" onclick="switchCat('${k}')">${c.icon} ${c.de} <small>(${n})</small></button>`;
+    }).join('');
+}
+
+function switchCat(k) {
+    activeCat = k;
+    renderTabs();
+    renderVocab();
+}
+
+// === RENDER VOCABULARY ===
+function renderVocab() {
+    const cat = CATEGORIES[activeCat];
+    const list = document.getElementById('vocabList');
+    const lockedPanel = document.getElementById('lockedPanel');
+    if (cat.locked) {
+        list.innerHTML = '';
+        lockedPanel.innerHTML = `
+            <div class="premium-note">
+                <div class="big">🔒</div>
+                <strong style="color:#b0b0ff;">${cat.de} — Premium</strong><br><br>
+                This category is part of the <strong style="color:#b0b0ff;">Project Insomnia Premium Pack</strong> — coming soon.<br>
+                <small>The basic pack (Fruits, Vegetables, Furniture) is and will stay free.</small>
+            </div>`;
+        return;
+    }
+    lockedPanel.innerHTML = '';
+    list.innerHTML = cat.words.map((w, i) => {
+        const k = key(activeCat, i);
+        const isSel = selected.has(k);
+        const parts = w.de.split(' ');
+        const article = parts[0];
+        const noun = parts.slice(1).join(' ');
+        return `
+        <div class="vocab-item">
+            <div style="flex:1;">
+                <div class="vocab-de"><span class="article">${article}</span> ${noun}</div>
+                <div class="vocab-trans">${w.en} • ${w.el}</div>
+            </div>
+            <div class="vocab-buttons">
+                <button class="btn-small" onclick="speakWord('${w.de.replace(/'/g,"\\'")}')">▶</button>
+                <button class="btn-small" id="btn-${k}" onclick="toggleSelect('${activeCat}',${i})"
+                    style="${isSel ? 'background:rgba(0,255,100,0.2);color:#00ff88;border-color:#00ff88;' : ''}">${isSel ? '✓' : '➕'}</button>
+            </div>
+        </div>`;
+    }).join('');
+}
+
+function toggleSelect(cat, i) {
+    const k = key(cat, i);
+    const btn = document.getElementById('btn-' + k);
+    if (selected.has(k)) { selected.delete(k); btn.innerHTML = '➕'; btn.style.cssText = ''; }
+    else { selected.add(k); btn.innerHTML = '✓'; btn.style.cssText = 'background:rgba(0,255,100,0.2);color:#00ff88;border-color:#00ff88;'; }
+    updateSelectedBar();
+}
+
+function clearSelection() {
+    selected.clear();
+    renderVocab();
+    updateSelectedBar();
+}
+
+function updateSelectedBar() {
+    const bar = document.getElementById('selectedBar');
+    document.getElementById('cueCount').textContent = selected.size;
+    bar.style.display = selected.size > 0 ? 'block' : 'none';
+}
+
+// === TEXT TO SPEECH ===
+function getVolume() { return document.getElementById('volumeSlider').value / 100; }
+
+function updateVolume() {
+    document.getElementById('volumeLabel').textContent = document.getElementById('volumeSlider').value + '%';
+    if (currentAudio) currentAudio.volume = getVolume();
+}
+
+function speakWord(text) {
+    if (!('speechSynthesis' in window)) { alert('Your browser does not support Text-to-Speech'); return; }
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'de-DE'; u.rate = 0.8; u.volume = getVolume();
+    window.speechSynthesis.speak(u);
+}
+
+function speakWordTwice(text) {
+    return new Promise(resolve => {
+        if (!('speechSynthesis' in window)) { resolve(); return; }
+        window.speechSynthesis.cancel();
+        const speak1 = () => {
+            const u = new SpeechSynthesisUtterance(text);
+            u.lang = 'de-DE'; u.rate = 0.7; u.volume = getVolume();
+            u.onend = () => setTimeout(speak2, 2000);
+            u.onerror = () => resolve();
+            window.speechSynthesis.speak(u);
+        };
+        const speak2 = () => {
+            const u = new SpeechSynthesisUtterance(text);
+            u.lang = 'de-DE'; u.rate = 0.7; u.volume = getVolume();
+            u.onend = resolve; u.onerror = () => resolve();
+            window.speechSynthesis.speak(u);
+        };
+        speak1();
+    });
+}
+
+async function playAllSelected() {
+    if (selected.size === 0) { alert('Please select at least one word first!'); return; }
+    for (const k of selected) {
+        const [cat, i] = k.split(':');
+        await speakWordTwice(CATEGORIES[cat].words[i].de);
+        await new Promise(r => setTimeout(r, 3000));
+    }
+}
+
+// === CUSTOM AUDIO ===
+function loadAudio() {
+    const input = document.getElementById('audioInput');
+    audioFiles = Array.from(input.files);
+    const list = document.getElementById('audioList');
+    if (audioFiles.length > 0) {
+        list.innerHTML = '✓ ' + audioFiles.length + ' file(s) loaded:<br>' + audioFiles.map(f => '• ' + f.name).join('<br>');
+    }
+}
+
+// === WAKE LOCK ===
+async function acquireWakeLock() {
+    if (!document.getElementById('keepScreenOn').checked) return;
+    if (!('wakeLock' in navigator)) {
+        document.getElementById('wakeWarn').style.display = 'block';
+        return;
+    }
+    try {
+        wakeLock = await navigator.wakeLock.request('screen');
+        wakeLock.addEventListener('release', () => {
+            // Re-acquire if session is still active and page visible
+            if (sessionActive && document.visibilityState === 'visible') {
+                setTimeout(acquireWakeLock, 1000);
             }
-        }
+        });
+        document.getElementById('wakeWarn').style.display = 'none';
+    } catch (e) {
+        document.getElementById('wakeWarn').style.display = 'block';
+    }
+}
 
-        function speakWordTwice(text) {
-            return new Promise(resolve => {
-                if (!('speechSynthesis' in window)) {
-                    resolve();
-                    return;
-                }
-                window.speechSynthesis.cancel();
-                const u1 = new SpeechSynthesisUtterance(text);
-                u1.lang = 'de-DE';
-                u1.rate = 0.7;
-                u1.pitch = 1;
-                u1.onend = () => {
-                    setTimeout(() => {
-                        const u2 = new SpeechSynthesisUtterance(text);
-                        u2.lang = 'de-DE';
-                        u2.rate = 0.7;
-                        u2.pitch = 1;
-                        u2.onend = resolve;
-                        window.speechSynthesis.speak(u2);
-                    }, 2000);
-                };
-                window.speechSynthesis.speak(u1);
-            });
-        }
+document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && sessionActive) acquireWakeLock();
+});
 
-        // === TOGGLE SELECTION ===
-        function toggleVocab(index) {
-            const idx = selectedVocab.indexOf(index);
-            const btn = document.getElementById(`btn-${index}`);
-            if (idx === -1) {
-                selectedVocab.push(index);
-                btn.innerHTML = '✓';
-                btn.style.background = 'rgba(0,255,100,0.2)';
-                btn.style.color = '#00ff88';
-                btn.style.borderColor = '#00ff88';
-            } else {
-                selectedVocab.splice(idx, 1);
-                btn.innerHTML = '➕';
-                btn.style.background = 'rgba(124,124,255,0.2)';
-                btn.style.color = '#a0a0ff';
-                btn.style.borderColor = 'rgba(124,124,255,0.3)';
-            }
-            updateCueDisplay();
-        }
+// === SLEEP SESSION ===
+async function playRandomCue() {
+    if (!sessionActive) return;
+    if (audioFiles.length > 0) {
+        const file = audioFiles[Math.floor(Math.random() * audioFiles.length)];
+        const url = URL.createObjectURL(file);
+        if (currentAudio) { currentAudio.pause(); currentAudio = null; }
+        currentAudio = new Audio(url);
+        currentAudio.volume = getVolume();
+        currentAudio.play().catch(() => {});
+        currentAudio.onended = () => { if (sessionActive) setTimeout(playRandomCue, Math.random() * 20000 + 10000); };
+    } else if (selected.size > 0) {
+        const keys = [...selected];
+        const k = keys[Math.floor(Math.random() * keys.length)];
+        const [cat, i] = k.split(':');
+        await speakWordTwice(CATEGORIES[cat].words[i].de);
+        if (sessionActive) setTimeout(playRandomCue, Math.random() * 15000 + 10000);
+    }
+}
 
-        function updateCueDisplay() {
-            const display = document.getElementById('selectedCues');
-            const count = document.getElementById('cueCount');
-            if (selectedVocab.length > 0) {
-                display.style.display = 'block';
-                count.textContent = selectedVocab.length;
-            } else {
-                display.style.display = 'none';
-            }
-        }
+function startSession() {
+    if (selected.size === 0 && audioFiles.length === 0) {
+        alert('Please select vocabulary words or load audio files first!');
+        return;
+    }
+    const delay = parseInt(document.getElementById('delayInput').value) * 60000;
+    const duration = parseInt(document.getElementById('durationInput').value) * 60000;
+    const status = document.getElementById('status');
+    const btn = document.getElementById('startBtn');
 
-        // === PLAY ALL SELECTED ===
-        async function playAllVocab() {
-            if (selectedVocab.length === 0) {
-                alert('Please select at least one word first! Tap the ➕ button.');
-                return;
-            }
-            for (const idx of selectedVocab) {
-                await speakWordTwice(vocabulary[idx].de);
-                await new Promise(r => setTimeout(r, 3000));
-            }
-        }
+    sessionActive = true;
+    sessionWordCount = selected.size;
+    document.getElementById('morningCheck').style.display = 'none';
 
-        // === CUSTOM AUDIO ===
-        function loadAudio() {
-            const input = document.getElementById('audioInput');
-            audioFiles = Array.from(input.files);
-            const list = document.getElementById('audioList');
-            if (audioFiles.length > 0) {
-                list.innerHTML = '✓ ' + audioFiles.length + ' file(s) loaded:<br>' + 
-                    audioFiles.map(f => '• ' + f.name).join('<br>');
-            }
-        }
+    btn.disabled = true; btn.style.opacity = '0.5';
+    status.className = 'status sleeping';
+    status.innerHTML = '😴 Session active. TMR will begin in ' + (delay/60000) + ' min...<br><small>Keep screen on or lock phone</small>';
 
-        // === SLEEP SESSION ===
-        async function playRandomCue() {
-            if (audioFiles.length > 0) {
-                const file = audioFiles[Math.floor(Math.random() * audioFiles.length)];
-                const url = URL.createObjectURL(file);
-                if (currentAudio) { currentAudio.pause(); currentAudio = null; }
-                currentAudio = new Audio(url);
-                currentAudio.volume = 0.3;
-                currentAudio.play();
-                currentAudio.onended = () => {
-                    setTimeout(playRandomCue, Math.random() * 20000 + 10000);
-                };
-            } else if (selectedVocab.length > 0) {
-                const idx = selectedVocab[Math.floor(Math.random() * selectedVocab.length)];
-                await speakWordTwice(vocabulary[idx].de);
-                setTimeout(playRandomCue, Math.random() * 15000 + 10000);
-            }
-        }
+    acquireWakeLock();
 
-        function startSession() {
-            if (selectedVocab.length === 0 && audioFiles.length === 0) {
-                alert('Please select vocabulary words or load audio files first!');
-                return;
-            }
-            
-            const delay = parseInt(document.getElementById('delayInput').value) * 60000;
-            const duration = parseInt(document.getElementById('durationInput').value) * 60000;
-            const status = document.getElementById('status');
-            const btn = document.getElementById('startBtn');
-            
-            btn.disabled = true;
-            btn.style.opacity = '0.5';
-            status.className = 'status sleeping';
-            status.innerHTML = '😴 Session active. TMR will begin in ' + 
-                (delay/60000) + ' min...<br><small>Keep screen on or lock phone</small>';
-            
-            sessionTimeout = setTimeout(() => {
-                playRandomCue();
-                status.innerHTML = '🔊 Playing TMR cues...<br><small>Learning while you sleep</small>';
-                
-                stopTimeout = setTimeout(() => {
-                    stopSession();
-                    status.innerHTML = '✅ Session complete. Good morning!';
-                }, duration);
-                
-            }, delay);
-        }
+    sessionTimeout = setTimeout(() => {
+        playRandomCue();
+        status.innerHTML = '🔊 Playing TMR cues...<br><small>Learning while you sleep</small>';
+        stopTimeout = setTimeout(() => {
+            stopSession(true);
+        }, duration);
+    }, delay);
+}
 
-        function stopSession() {
-            if (sessionTimeout) clearTimeout(sessionTimeout);
-            if (stopTimeout) clearTimeout(stopTimeout);
-            if (currentAudio) { currentAudio.pause(); currentAudio = null; }
-            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-            
-            const status = document.getElementById('status');
-            const btn = document.getElementById('startBtn');
-            
-            btn.disabled = false;
-            btn.style.opacity = '1';
-            status.className = 'status awake';
-            status.innerHTML = 'Session stopped. Ready for next time.';
-        }
+function stopSession(completed) {
+    sessionActive = false;
+    if (sessionTimeout) clearTimeout(sessionTimeout);
+    if (stopTimeout) clearTimeout(stopTimeout);
+    if (currentAudio) { currentAudio.pause(); currentAudio = null; }
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    if (wakeLock) { wakeLock.release().catch(() => {}); wakeLock = null; }
 
-        // === INIT ===
-        renderVocab();
-        
-        if ('wakeLock' in navigator) {
-            navigator.wakeLock.request('screen').catch(() => {});
-        }
-    </script>
+    const status = document.getElementById('status');
+    const btn = document.getElementById('startBtn');
+    btn.disabled = false; btn.style.opacity = '1';
+
+    if (completed) {
+        status.className = 'status awake';
+        status.innerHTML = '✅ Session complete. Good morning!';
+        if (sessionWordCount > 0) document.getElementById('morningCheck').style.display = 'block';
+    } else {
+        status.className = 'status awake';
+        status.innerHTML = 'Session stopped. Ready for next time.';
+        document.getElementById('morningCheck').style.display = 'none';
+    }
+}
+
+// === MORNING STATS ===
+function getStats() {
+    try { return JSON.parse(localStorage.getItem('insomniaStats') || '[]'); }
+    catch (e) { return []; }
+}
+
+function saveMorning() {
+    const remembered = parseInt(document.getElementById('rememberedInput').value);
+    if (isNaN(remembered)) { alert('Please enter a number'); return; }
+    const stats = getStats();
+    stats.push({ date: new Date().toISOString().slice(0, 10), words: sessionWordCount, remembered: remembered });
+    localStorage.setItem('insomniaStats', JSON.stringify(stats));
+    document.getElementById('rememberedInput').value = '';
+    document.getElementById('morningCheck').style.display = 'none';
+    renderStats();
+}
+
+function renderStats() {
+    const stats = getStats();
+    const section = document.getElementById('statsSection');
+    if (stats.length === 0) { section.style.display = 'none'; return; }
+    section.style.display = 'block';
+    document.getElementById('statsList').innerHTML = stats.slice(-10).reverse().map(s => {
+        const pct = s.words > 0 ? Math.round(s.remembered / s.words * 100) : 0;
+        return `<div class="stats-item"><span>📅 ${s.date}</span><span>${s.remembered}/${s.words} words (${pct}%)</span></div>`;
+    }).join('');
+}
+
+// === INIT ===
+renderTabs();
+renderVocab();
+updateSelectedBar();
+renderStats();
+
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js').catch(() => {});
+    });
+}
+</script>
 </body>
 </html>
