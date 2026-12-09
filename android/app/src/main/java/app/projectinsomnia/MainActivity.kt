@@ -189,7 +189,7 @@ class MainActivity : Activity() {
         val sessCard = cardBox(getString(R.string.session))
         statusText = text("", 14f, cream).apply { setPadding(0, 0, 0, dp(12)) }
         sessCard.addView(statusText)
-        startBtn = button(getString(R.string.start), true) { onStart() }
+        startBtn = button(getString(R.string.start), true) { onStartPressed() }
         stopBtn = button(getString(R.string.stop)) { SleepService.stop(this); statusText.postDelayed({ refreshSession() }, 400) }
         sessCard.addView(startBtn, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
         sessCard.addView(stopBtn, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = dp(8) })
@@ -347,7 +347,7 @@ class MainActivity : Activity() {
 
     // ================= start =================
 
-    private fun onStart() {
+    private fun onStartPressed() {
         currentFocus?.clearFocus()
         val keys = store.selected.toList().filter { Vocab.word(it) != null }
         if (keys.isEmpty()) {
