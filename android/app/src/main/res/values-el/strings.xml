@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tagline">Τα όνειρά σου ανήκουν σε σένα.</string>
+
+    <string name="languages">Γλώσσες</string>
+    <string name="learn">Θέλω να μάθω</string>
+    <string name="my_language">Η γλώσσα μου</string>
+    <string name="lang_el">Ελληνικά</string>
+    <string name="lang_de">Γερμανικά</string>
+    <string name="lang_en">Αγγλικά</string>
+
+    <string name="words">Λέξεις για απόψε</string>
+    <string name="clear">Καθαρισμός</string>
+    <string name="selected_count">🌙 Επιλεγμένες για τον ύπνο: %1$d</string>
+    <string name="locked">🔒 Premium πακέτο — έρχεται σύντομα.\nΤα βασικά πακέτα (φρούτα, λαχανικά, έπιπλα) είναι και θα μείνουν δωρεάν.</string>
+
+    <string name="night_settings">Ρυθμίσεις νύχτας</string>
+    <string name="volume">Ένταση: %1$d%%</string>
+    <string name="delay">Ξεκίνα μετά από (λεπτά)</string>
+    <string name="duration">Παίξε για (λεπτά)</string>
+    <string name="settings_hint">Συμβουλή: διάβασε τις λέξεις μία φορά πριν κοιμηθείς. Οι ήχοι της νύχτας σε βοηθούν να θυμάσαι λέξεις που έχεις ήδη δει — δεν μαθαίνουν καινούργιες. Κράτα την ένταση χαμηλά, για να μη σε ξυπνούν.</string>
+
+    <string name="session">Συνεδρία ύπνου</string>
+    <string name="start">▶ Έναρξη συνεδρίας ύπνου</string>
+    <string name="stop">⏹ Διακοπή</string>
+    <string name="status_ready">Έτοιμο. Διάλεξε λέξεις και πάτα Έναρξη. Μπορείς να κλειδώσεις το κινητό — συνεχίζει να παίζει με κλειστή οθόνη.</string>
+    <string name="status_running">😴 Η συνεδρία τρέχει. Κλείδωσε το κινητό και καληνύχτα.</string>
+    <string name="checking_voice">Έλεγχος φωνής…</string>
+    <string name="preparing">Ετοιμάζω τους ήχους (μόνο μία φορά): %1$d / %2$d</string>
+    <string name="prep_failed">Δεν μπόρεσαν να φτιαχτούν οι ήχοι. Έλεγξε τις ρυθμίσεις μετατροπής κειμένου σε ομιλία του κινητού.</string>
+    <string name="prep_partial">%1$d λέξεις δεν ετοιμάστηκαν και θα παραλειφθούν.</string>
+    <string name="pick_words">Διάλεξε πρώτα τουλάχιστον μία λέξη.</string>
+    <string name="voice_missing">Η φωνή γι\' αυτή τη γλώσσα δεν υπάρχει ακόμα στο κινητό σου. Κατέβασέ την μία φορά από τις ρυθμίσεις μετατροπής κειμένου σε ομιλία — μετά όλα δουλεύουν χωρίς ίντερνετ.</string>
+    <string name="voice_unsupported">Η μηχανή φωνής του κινητού δεν υποστηρίζει αυτή τη γλώσσα. Δοκίμασε να εγκαταστήσεις τις «Υπηρεσίες ομιλίας από την Google».</string>
+    <string name="open_settings">Άνοιγμα ρυθμίσεων</string>
+    <string name="cancel">Άκυρο</string>
+
+    <string name="morning_title">Πρωινό τεστ</string>
+    <string name="morning_question">Πόσες από τις %1$d λέξεις θυμάσαι;</string>
+    <string name="save">Αποθήκευση</string>
+    <string name="saved">Αποθηκεύτηκε. Καλημέρα!</string>
+    <string name="stats">Πρωινή ανάκληση</string>
+    <string name="no_stats">Δεν υπάρχουν ακόμα αποτελέσματα. Κάνε την πρώτη σου νύχτα και έλα το πρωί.</string>
+
+    <string name="manifesto_title">Γνωστικό καταφύγιο</string>
+    <string name="manifesto">Αυτή η εφαρμογή δεν έχει καθόλου άδεια για ίντερνετ. Δεν μπορεί να στείλει ούτε να λάβει τίποτα. Χωρίς διαφημίσεις. Χωρίς παρακολούθηση. Χωρίς cloud. Οι εταιρείες έχουν αρχίσει να προσπαθούν να βάλουν διαφημίσεις στα όνειρα των ανθρώπων — ο ύπνος σου δεν είναι διαφημιστικός χώρος.</string>
+    <string name="badge">100% offline • καμία παρακολούθηση</string>
+
+    <string name="notif_channel">Συνεδρία ύπνου</string>
+    <string name="notif_waiting">Αναμονή %1$d λεπτά πριν τον πρώτο ήχο…</string>
+    <string name="notif_playing">Παίζουν απαλοί ήχοι…</string>
+</resources>

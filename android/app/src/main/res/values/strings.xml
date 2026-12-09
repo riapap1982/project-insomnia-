@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Project Insomnia</string>
+    <string name="tagline">Your dreams belong to you.</string>
+
+    <string name="languages">Languages</string>
+    <string name="learn">I want to learn</string>
+    <string name="my_language">My language</string>
+    <string name="lang_el">Greek</string>
+    <string name="lang_de">German</string>
+    <string name="lang_en">English</string>
+
+    <string name="words">Words for tonight</string>
+    <string name="clear">Clear</string>
+    <string name="selected_count">🌙 Selected for sleep: %1$d</string>
+    <string name="locked">🔒 Premium pack — coming soon.\nThe basic packs (fruits, vegetables, furniture) are and will stay free.</string>
+
+    <string name="night_settings">Night settings</string>
+    <string name="volume">Volume: %1$d%%</string>
+    <string name="delay">Start after (minutes)</string>
+    <string name="duration">Play for (minutes)</string>
+    <string name="settings_hint">Tip: read the words once before you sleep. The night sounds help you remember words you have already seen — they don\'t teach new ones. Keep the volume low, so the sounds never wake you.</string>
+
+    <string name="session">Sleep session</string>
+    <string name="start">▶ Start sleep session</string>
+    <string name="stop">⏹ Stop</string>
+    <string name="status_ready">Ready. Pick your words and press Start. You can lock the phone — it keeps playing with the screen off.</string>
+    <string name="status_running">😴 Session running. Lock your phone and sleep well.</string>
+    <string name="checking_voice">Checking the voice…</string>
+    <string name="preparing">Preparing sounds (only once): %1$d / %2$d</string>
+    <string name="prep_failed">Could not create the sounds. Please check the phone\'s text-to-speech settings.</string>
+    <string name="prep_partial">%1$d words could not be prepared and will be skipped.</string>
+    <string name="pick_words">Please pick at least one word first.</string>
+    <string name="voice_missing">The voice for this language is not on your phone yet. Download it once in the phone\'s text-to-speech settings — after that, everything works offline.</string>
+    <string name="voice_unsupported">Your phone\'s voice engine does not support this language. Try installing \"Speech Services by Google\".</string>
+    <string name="open_settings">Open settings</string>
+    <string name="cancel">Cancel</string>
+
+    <string name="morning_title">Morning check</string>
+    <string name="morning_question">How many of the %1$d words do you remember?</string>
+    <string name="save">Save</string>
+    <string name="saved">Saved. Good morning!</string>
+    <string name="stats">Morning recall</string>
+    <string name="no_stats">No results yet. Do your first night and come back in the morning.</string>
+
+    <string name="manifesto_title">Cognitive sanctuary</string>
+    <string name="manifesto">This app has no internet permission at all. It cannot send or receive anything. No ads. No tracking. No cloud. Companies have started trying to put ads into people\'s dreams — your sleep is not ad space.</string>
+    <string name="badge">100% offline • zero tracking</string>
+
+    <string name="notif_channel">Sleep session</string>
+    <string name="notif_waiting">Waiting %1$d min before the first sound…</string>
+    <string name="notif_playing">Playing soft cues…</string>
+</resources>
