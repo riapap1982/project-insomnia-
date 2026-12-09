@@ -316,7 +316,9 @@ class MainActivity : Activity() {
         }
     }
 
-    private fun refreshSession() {
+    private fun refreshSession(check: Boolean = true) {
+        // if the phone closed the service (or the app was restarted), don't stay stuck on "running"
+        if (check && store.running && !SleepService.isRunning) store.running = false
         val running = store.running
         startBtn.isEnabled = !running
         startBtn.alpha = if (running) 0.5f else 1f
@@ -397,7 +399,7 @@ class MainActivity : Activity() {
                 if (failed > 0) Toast.makeText(this, getString(R.string.prep_partial, failed), Toast.LENGTH_LONG).show()
                 SleepService.start(this, files, store.delayMin, store.durationMin, store.volume, files.size)
                 store.running = true
-                refreshSession()
+                refreshSession(check = false)
                 refreshMorning()
             })
     }

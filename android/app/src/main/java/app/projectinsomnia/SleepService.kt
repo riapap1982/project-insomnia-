@@ -40,6 +40,10 @@ class SleepService : Service() {
         private const val MIN_GAP_MS = 12_000L
         private const val MAX_GAP_MS = 28_000L
 
+        /** True only while the service is alive in this process. */
+        @Volatile var isRunning = false
+            private set
+
         fun start(ctx: Context, files: List<String>, delayMin: Int, durationMin: Int, volume: Int, words: Int) {
             val i = Intent(ctx, SleepService::class.java)
                 .putExtra(EXTRA_FILES, files.toTypedArray())
@@ -78,6 +82,7 @@ class SleepService : Service() {
         words = intent?.getIntExtra(EXTRA_WORDS, files.size) ?: files.size
 
         startInForeground(getString(R.string.notif_waiting, delayMin))
+        isRunning = true
         Store(this).running = true
 
         val delayMs = delayMin * 60_000L
@@ -143,6 +148,7 @@ class SleepService : Service() {
     }
 
     private fun finish(completed: Boolean) {
+        isRunning = false
         playing = false
         handler.removeCallbacksAndMessages(null)
         releasePlayer()
@@ -156,6 +162,8 @@ class SleepService : Service() {
     }
 
     override fun onDestroy() {
+        isRunning = false
+        Store(this).running = false
         playing = false
         handler.removeCallbacksAndMessages(null)
         releasePlayer()
