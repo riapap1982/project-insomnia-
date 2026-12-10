@@ -11,8 +11,20 @@ android {
         applicationId = "app.projectinsomnia"
         minSdk = 24
         targetSdk = 34
-        versionCode = 2
-        versionName = "0.2.0"
+        versionCode = 3
+        versionName = "0.2.1"
+    }
+
+    // Fixed test key, so each new test version installs as an update
+    // (no need to uninstall). Debug keys are not secret and cannot be
+    // used for Google Play; the Play key is kept separately.
+    signingConfigs {
+        getByName("debug") {
+            storeFile = file("debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
     }
 
     buildTypes {
