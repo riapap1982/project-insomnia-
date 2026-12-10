@@ -53,6 +53,9 @@ class MainActivity : Activity() {
     private lateinit var morningCard: LinearLayout
     private lateinit var morningLabel: TextView
     private lateinit var statsBox: LinearLayout
+    private lateinit var modeRow: LinearLayout
+    private lateinit var manualBox: LinearLayout
+    private lateinit var modeHint: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -180,8 +183,14 @@ class MainActivity : Activity() {
                 override fun onStopTrackingTouch(s: SeekBar?) {}
             })
         })
-        setCard.addView(settingRow(getString(R.string.delay), numberField(store.delayMin) { store.delayMin = it.coerceIn(0, 240) }))
-        setCard.addView(settingRow(getString(R.string.duration), numberField(store.durationMin) { store.durationMin = it.coerceIn(5, 600) }))
+        modeRow = LinearLayout(this).apply { setPadding(0, dp(4), 0, dp(8)) }
+        setCard.addView(modeRow)
+        modeHint = text("", 13f, dim).apply { setPadding(0, 0, 0, dp(6)) }
+        setCard.addView(modeHint)
+        manualBox = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        manualBox.addView(settingRow(getString(R.string.delay), numberField(store.delayMin) { store.delayMin = it.coerceIn(0, 240) }))
+        manualBox.addView(settingRow(getString(R.string.duration), numberField(store.durationMin) { store.durationMin = it.coerceIn(5, 600) }))
+        setCard.addView(manualBox)
         setCard.addView(text(getString(R.string.settings_hint), 12f, dim).apply { setPadding(0, dp(8), 0, 0) })
         root.addView(setCard)
 
@@ -244,8 +253,16 @@ class MainActivity : Activity() {
 
     // ================= refresh =================
 
+    private fun refreshMode() {
+        modeRow.removeAllViews()
+        modeRow.addView(chip("🧠 " + getString(R.string.smart_mode), store.smart) { store.smart = true; refreshMode() })
+        modeRow.addView(chip("⏱ " + getString(R.string.manual_mode), !store.smart) { store.smart = false; refreshMode() })
+        modeHint.text = getString(if (store.smart) R.string.smart_hint else R.string.manual_hint)
+        manualBox.visibility = if (store.smart) View.GONE else View.VISIBLE
+    }
+
     private fun refreshAll() {
-        refreshLangs(); refreshTabs(); refreshWords(); refreshSession(); refreshMorning(); refreshStats()
+        refreshMode(); refreshLangs(); refreshTabs(); refreshWords(); refreshSession(); refreshMorning(); refreshStats()
     }
 
     private fun langLabel(l: Lang) = l.flag + " " + getString(
@@ -397,7 +414,7 @@ class MainActivity : Activity() {
                     return@prepare
                 }
                 if (failed > 0) Toast.makeText(this, getString(R.string.prep_partial, failed), Toast.LENGTH_LONG).show()
-                SleepService.start(this, files, store.delayMin, store.durationMin, store.volume, files.size)
+                SleepService.start(this, files, store.delayMin, store.durationMin, store.volume, files.size, store.smart)
                 store.running = true
                 refreshSession(check = false)
                 refreshMorning()

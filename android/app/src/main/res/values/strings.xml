@@ -50,4 +50,11 @@
     <string name="notif_channel">Sleep session</string>
     <string name="notif_waiting">Waiting %1$d min before the first sound…</string>
     <string name="notif_playing">Playing soft cues…</string>
+
+    <string name="smart_mode">Smart (deep sleep)</string>
+    <string name="manual_mode">Manual</string>
+    <string name="smart_hint">Plays only in the deep-sleep phases of your first two sleep cycles (about 35–75 min and 125–165 min after Start), and only while you lie still. Put the phone on the mattress next to your pillow: if you move, the sounds stop at once so they never wake you. A phone can\'t read brain waves — this follows your sleep cycles and your stillness instead.</string>
+    <string name="manual_hint">Waits the minutes you choose, then plays for as long as you set.</string>
+    <string name="notif_waiting_sleep">Waiting for deep sleep…</string>
+    <string name="notif_waiting_still">Waiting until you lie still…</string>
 </resources>

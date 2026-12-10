@@ -49,4 +49,11 @@
     <string name="notif_channel">Συνεδρία ύπνου</string>
     <string name="notif_waiting">Αναμονή %1$d λεπτά πριν τον πρώτο ήχο…</string>
     <string name="notif_playing">Παίζουν απαλοί ήχοι…</string>
+
+    <string name="smart_mode">Έξυπνο (βαθύς ύπνος)</string>
+    <string name="manual_mode">Χειροκίνητο</string>
+    <string name="smart_hint">Παίζει μόνο στις φάσεις βαθέος ύπνου των δύο πρώτων κύκλων σου (περίπου 35–75 λεπτά και 125–165 λεπτά μετά την Έναρξη), και μόνο όσο είσαι ακίνητη. Βάλε το κινητό πάνω στο στρώμα δίπλα στο μαξιλάρι: αν κουνηθείς, οι ήχοι σταματούν αμέσως για να μη σε ξυπνήσουν. Το κινητό δεν μπορεί να διαβάσει εγκεφαλικά κύματα — ακολουθεί τους κύκλους του ύπνου και την ακινησία σου.</string>
+    <string name="manual_hint">Περιμένει όσα λεπτά διαλέξεις και μετά παίζει για όσο ορίσεις.</string>
+    <string name="notif_waiting_sleep">Αναμονή για βαθύ ύπνο…</string>
+    <string name="notif_waiting_still">Αναμονή μέχρι να μείνεις ακίνητη…</string>
 </resources>

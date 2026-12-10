@@ -27,6 +27,11 @@ class Store(context: Context) {
         get() = p.getInt("volume", 30)
         set(v) = p.edit().putInt("volume", v).apply()
 
+    /** Smart mode: deep-sleep windows + stillness detection. */
+    var smart: Boolean
+        get() = p.getBoolean("smart", true)
+        set(v) = p.edit().putBoolean("smart", v).apply()
+
     var delayMin: Int
         get() = p.getInt("delay", 30)
         set(v) = p.edit().putInt("delay", v).apply()
